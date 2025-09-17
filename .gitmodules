@@ -1,0 +1,3 @@
+[submodule "S_Make"]
+	path = lib/S_Make
+	url = https://github.com/Hash2222/S-Make.git
