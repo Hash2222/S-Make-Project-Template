@@ -1,4 +1,7 @@
 #include <S_Make_Project_Template/SdlApp.hpp>
+#if defined(_WIN32) || defined(_WIN64)
+#include <Windows.h>
+#endif
 
 #if defined(_WIN32) || defined(_WIN64)
 int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hInstPrev, PSTR cmdline, int cmdshow)
