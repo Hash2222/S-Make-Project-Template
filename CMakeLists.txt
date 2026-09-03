@@ -16,10 +16,10 @@ set(SOURCES
         src/SdlApp.cpp
 )
 set(HEADERS
-        include/S_Make_Project_Template/SdlApp.hpp
+        include/S_Make_Project_Template/SdlApp.h
 )
 
-add_executable(S_Make_Project_Template
+add_executable(${PROJECT_NAME}
     ${SOURCES}
     ${HEADERS}
 )
@@ -33,7 +33,7 @@ find_package(SDL2 CONFIG REQUIRED)
 find_package(SDL2_ttf CONFIG REQUIRED)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
-        SDL2::SDL2
+        SDL2::SDL2-static
         SDL2::SDL2main
         SDL2_ttf::SDL2_ttf-static)
 

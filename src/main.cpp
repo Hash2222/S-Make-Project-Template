@@ -1,4 +1,4 @@
-#include <S_Make_Project_Template/SdlApp.hpp>
+#include <S_Make_Project_Template/SdlApp.h>
 #if defined(_WIN32) || defined(_WIN64)
 #include <Windows.h>
 #endif
