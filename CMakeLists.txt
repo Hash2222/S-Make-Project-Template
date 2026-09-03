@@ -1,12 +1,12 @@
 cmake_minimum_required(VERSION 3.31)
 set(PROJECT_NAME S_Make_Project_Template)
 project(${PROJECT_NAME})
-set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD 26)
 
 add_subdirectory(lib/S_Make) # Add S-Make as a subdirectory
 
 S_generate_runtime_linkage_options(${PROJECT_NAME} OFF) # Produces S_MSVC_RUNTIME_LINKAGE and S_GCC_CLANG_RUNTIME_LINKAGE in the global scope
-S_generate_vcpkg_triplet(VCPKG_TARGET_TRIPLET ${PROJECT_NAME} LINK_TYPE static MSVC_RUNTIME_LINKAGE ${S_MSVC_RUNTIME_LINKAGE}) # Generates a triplet for Vcpkg to use based on the environment
+S_generate_vcpkg_triplet(VCPKG_TARGET_TRIPLET ${PROJECT_NAME} LINK_TYPE dynamic MSVC_RUNTIME_LINKAGE ${S_MSVC_RUNTIME_LINKAGE}) # Generates a triplet for Vcpkg to use based on the environment
 
 S_detect_vcpkg_toolchain(VCPKG_TOOLCHAIN_FILE) # Detect the Vcpkg toolchain
 include(${VCPKG_TOOLCHAIN_FILE})
@@ -33,9 +33,9 @@ find_package(SDL2 CONFIG REQUIRED)
 find_package(SDL2_ttf CONFIG REQUIRED)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
-        SDL2::SDL2-static
+        SDL2::SDL2
         SDL2::SDL2main
-        SDL2_ttf::SDL2_ttf-static)
+        SDL2_ttf::SDL2_ttf)
 
 S_set_runtime_linkage_options(${PROJECT_NAME} ${S_MSVC_RUNTIME_LINKAGE} ${S_GCC_CLANG_RUNTIME_LINKAGE}) # Set the runtime linkage options based on variables produced by S_generate_runtime_linkage_options
 S_set_release_optimizations(MSVC_TARGET_ARCH "AVX512") # Configure release optimizations, and pass in the target architecture (if left empty it will default) for the /arch:<architecture> optimization
