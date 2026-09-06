@@ -39,7 +39,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 
 S_set_runtime_linkage_options(${PROJECT_NAME} ${S_MSVC_RUNTIME_LINKAGE} ${S_GCC_CLANG_RUNTIME_LINKAGE}) # Set the runtime linkage options based on variables produced by S_generate_runtime_linkage_options
 S_set_release_optimizations(MSVC_TARGET_ARCH "AVX512") # Configure release optimizations, and pass in the target architecture (if left empty it will default) for the /arch:<architecture> optimization
-S_set_windows_subsystem(${PROJECT_NAME}) # Set Windows subsystem in order to use WinMain to prevent terminal from appearing alongside the application window. Has no effect when used on Linux and macOS.
+S_set_windows_subsystem(${PROJECT_NAME} TRUE) # Set Windows subsystem in order to use WinMain to prevent terminal from appearing alongside the application window. Has no effect when used on Linux and macOS.
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     set(_patterns
